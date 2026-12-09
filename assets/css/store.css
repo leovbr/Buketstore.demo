@@ -1064,3 +1064,12 @@ body.mf-date-open{overflow:hidden}
   -webkit-mask:none!important;
   mask:none!important;
 }
+
+
+/* Homepage spacing: bring the featured heading directly after the hero actions. */
+@media(max-width:800px){
+  .hero{padding-bottom:8px!important}
+  .hero-copy{padding-bottom:0!important}
+  .featured-section .section-wrap{padding-top:14px!important}
+  .featured-section .section-heading{margin-bottom:20px!important}
+}
