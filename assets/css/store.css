@@ -917,3 +917,69 @@ select option {
 body.mf-date-open{overflow:hidden}
 @media(max-width:420px){.mf-date-dialog{padding:19px;border-radius:16px}.mf-date-head h2{font-size:24px}.mf-date-week,.mf-date-grid{gap:3px}.mf-date-day{font-size:11px}.mf-date-dialog footer button{min-width:88px}}
 @media(prefers-reduced-motion:reduce){.mf-date-overlay,.mf-date-dialog{transition:none}}
+
+
+/* Homepage featured products — two seamless right-moving marquee rows */
+#home-products.featured-marquee{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
+  overflow:hidden;
+  width:100%;
+}
+.featured-marquee-row{
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+}
+.featured-marquee-track{
+  display:flex;
+  width:max-content;
+  animation:featuredMarqueeRight 42s linear infinite;
+  will-change:transform;
+}
+.featured-marquee-group{
+  display:flex;
+  flex:0 0 auto;
+  align-items:flex-start;
+  gap:18px;
+  padding-right:18px;
+}
+.featured-marquee-group .product-card{
+  flex:0 0 clamp(205px,22vw,270px);
+  width:clamp(205px,22vw,270px);
+  min-width:0;
+}
+.featured-marquee-group .product-image{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  background-size:cover;
+  background-position:center;
+}
+.featured-marquee-group .product-meta{
+  gap:8px;
+  padding:12px 0 4px;
+}
+.featured-marquee-group .product-meta h3{font-size:19px;line-height:1.2}
+.featured-marquee-group .product-meta>div{min-width:0}
+.featured-marquee-group .product-meta>strong{display:block;padding-top:7px}
+@keyframes featuredMarqueeRight{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+@media(max-width:800px){
+  #home-products.featured-marquee{gap:13px}
+  .featured-marquee-track{animation-duration:36s}
+  .featured-marquee-group{gap:12px;padding-right:12px}
+  .featured-marquee-group .product-card{flex-basis:68vw;width:68vw}
+  .featured-marquee-group .product-meta h3{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .featured-marquee-track{animation:none;transform:none}
+  .featured-marquee-row{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
+}
