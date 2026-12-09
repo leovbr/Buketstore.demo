@@ -1055,3 +1055,12 @@ body.mf-date-open{overflow:hidden}
   background-repeat:no-repeat!important;
   background-color:#f8edf1;
 }
+
+
+/* Remove the left/right fade mask so neighboring marquee cards stay visible. */
+#home-products .featured-marquee-row{
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
