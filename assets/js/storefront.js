@@ -53,7 +53,20 @@ function renderHomeCategories(){
  root.classList.add("has-occasion-rails");
  root.innerHTML='<div class="occasion-rails">'+[0,1].map(row=>'<div class="occasion-rail" aria-label="Bouquet occasions row '+(row+1)+'">'+items.slice(row*5,row*5+5).map((item,i)=>card(item,row*5+i)).join("")+'</div>').join("")+'</div>';
 }
-function renderHomeProducts(){const root=document.querySelector("#home-products");if(!root)return;const seen=new Set();const list=[...products].filter(p=>p&&p.id&&!seen.has(String(p.id))&&seen.add(String(p.id)));const special=list.find(p=>p.featured);if(special)list.splice(list.indexOf(special),1);if(special)list.unshift(special);root.innerHTML=list.length?list.map(p=>productCard(p)).join(""):'<div class="empty-state">Koleksi buket akan segera hadir.</div>';bindAdd()}
+function renderHomeProducts(){
+ const root=document.querySelector("#home-products");if(!root)return;
+ const seen=new Set(),list=[...products].filter(p=>p&&p.id&&!seen.has(String(p.id))&&seen.add(String(p.id)));
+ const special=list.find(p=>p.featured);if(special)list.splice(list.indexOf(special),1);if(special)list.unshift(special);
+ if(!list.length){root.innerHTML='<div class="empty-state">Koleksi buket akan segera hadir.</div>';return}
+ const rows=[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)];
+ root.classList.add("featured-marquee");
+ root.innerHTML=rows.map((items,index)=>{
+   const cards=items.map(productCard).join("");
+   const duplicate=cards.replace(/<a /g,'<a tabindex="-1" ').replace(/<button /g,'<button tabindex="-1" ');
+   return '<div class="featured-marquee-row" aria-label="Baris produk unggulan '+(index+1)+'"><div class="featured-marquee-track"><div class="featured-marquee-group">'+cards+'</div><div class="featured-marquee-group" aria-hidden="true">'+duplicate+'</div></div></div>';
+ }).join("");
+ bindAdd();
+}
 function renderProduct(){const root=document.querySelector("#product-detail");if(!root)return;const p=products.find(x=>x.id===new URLSearchParams(location.search).get("id"))||products[0];if(!p){root.innerHTML="Produk belum tersedia.";return}root.innerHTML='<div class="detail-media"><img class="detail-photo" src="'+image(p)+'" alt="'+esc(p.name)+'">'+ratingMarkup(p,true)+'</div><div class="detail-copy"><p class="eyebrow">'+esc(p.category)+'</p><h2>'+esc(p.name)+'</h2><p class="detail-price">'+money(p.price)+'</p><p class="detail-description">'+esc(p.description)+'</p><p class="muted">Stok tersedia: '+p.stock+'</p><div class="detail-actions"><input class="quantity-input" id="detail-qty" type="number" min="1" max="'+p.stock+'" value="1"><button class="button button-dark" id="detail-add">Add to bag ↗</button></div></div>';document.querySelector("#detail-add").onclick=()=>add(p.id,Math.max(1,Number(document.querySelector("#detail-qty").value)||1))}
 function getCart(){return cart.map(i=>({...i,product:products.find(p=>p.id===i.id)})).filter(i=>i.product)}
 function renderCart(){const root=document.querySelector("#cart-items");if(!root)return;const items=getCart();if(!items.length){root.innerHTML='<div class="empty-state"><h2>Keranjangmu masih menunggu.</h2><p>Belum ada bunga di keranjangmu.</p><a class="button button-dark" href="shop.html">Jelajahi koleksi</a></div>'}else root.innerHTML=items.map(i=>'<div class="cart-row"><img src="'+image(i.product)+'" alt=""><div><h3>'+esc(i.product.name)+'</h3><p>'+money(i.product.price)+'</p><input type="number" min="1" max="'+i.product.stock+'" value="'+i.quantity+'" data-qty="'+esc(i.id)+'"><br><button class="remove-item" data-remove="'+esc(i.id)+'">Hapus</button></div><strong>'+money(i.product.price*i.quantity)+'</strong></div>').join("");const total=items.reduce((s,i)=>s+i.product.price*i.quantity,0);document.querySelector("#cart-subtotal").textContent=money(total);root.querySelectorAll("[data-qty]").forEach(el=>el.onchange=()=>{const item=cart.find(i=>i.id===el.dataset.qty);item.quantity=Math.max(1,Math.min(Number(el.max),Number(el.value)||1));write(KEY.cart,cart);renderCart();updateHeader()});root.querySelectorAll("[data-remove]").forEach(el=>el.onclick=()=>{cart=cart.filter(i=>i.id!==el.dataset.remove);write(KEY.cart,cart);renderCart();updateHeader()})}
