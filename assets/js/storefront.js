@@ -55,10 +55,9 @@ function renderHomeCategories(){
 }
 function renderHomeProducts(){
  const root=document.querySelector("#home-products");if(!root)return;
- const seen=new Set(),list=[...products].filter(p=>p&&p.id&&!seen.has(String(p.id))&&seen.add(String(p.id)));
- const special=list.find(p=>p.featured);if(special)list.splice(list.indexOf(special),1);if(special)list.unshift(special);
- if(!list.length){root.innerHTML='<div class="empty-state">Koleksi buket akan segera hadir.</div>';return}
- const rows=[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)];
+ const seen=new Set(),list=[...products].filter(p=>p&&p.id&&p.featured===true&&!seen.has(String(p.id))&&seen.add(String(p.id)));
+ if(!list.length){root.innerHTML='<div class="empty-state">Produk unggulan belum dipilih. Aktifkan opsi “Jadikan produk SPECIAL” di admin.</div>';return}
+ const rows=[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)].filter(row=>row.length);
  root.classList.add("featured-marquee");
  root.innerHTML=rows.map((items,index)=>{
    const cards=items.map(productCard).join("");
