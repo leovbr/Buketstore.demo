@@ -1181,3 +1181,60 @@ body.mf-date-open{overflow:hidden}
     margin-top:18px!important;
   }
 }
+
+
+/* Featured heading: force true horizontal centering across the full section width. */
+.featured-section .section-heading.featured-title{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+.featured-section .section-heading.featured-title h2{
+  display:block!important;
+  flex:1 1 100%!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+
+/* Pill-style catalog link with a lift, glow and visible press/focus border. */
+.featured-section .featured-footer .text-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px;
+  padding:10px 18px!important;
+  border:1px solid rgba(163,63,104,.38)!important;
+  border-radius:999px!important;
+  background:rgba(255,241,246,.88)!important;
+  color:#9f4168!important;
+  text-decoration:none!important;
+  box-shadow:0 3px 12px rgba(163,63,104,.08);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease!important;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.featured-section .featured-footer .text-link:hover,
+.featured-section .featured-footer .text-link:focus-visible{
+  transform:translateY(-3px) scale(1.035)!important;
+  border-color:#a33f68!important;
+  background:#fff!important;
+  box-shadow:0 0 0 3px rgba(163,63,104,.10),0 8px 22px rgba(163,63,104,.24)!important;
+  outline:none!important;
+}
+.featured-section .featured-footer .text-link:active{
+  transform:translateY(-1px) scale(1.015)!important;
+  border-color:#8e3158!important;
+  box-shadow:0 0 0 4px rgba(163,63,104,.16),0 0 18px rgba(163,63,104,.34)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .featured-section .featured-footer .text-link{transition:none!important}
+}
