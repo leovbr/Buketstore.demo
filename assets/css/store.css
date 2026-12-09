@@ -1136,3 +1136,48 @@ body.mf-date-open{overflow:hidden}
   }
   #home-products.featured-marquee{margin-top:0!important}
 }
+
+
+/* Featured section hierarchy: centered title, marquee, then right-aligned shop link. */
+.featured-section .section-heading.featured-title{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  width:100%;
+  margin:0 0 20px!important;
+  text-align:center!important;
+}
+.featured-section .section-heading.featured-title h2{
+  width:100%;
+  margin:0!important;
+  text-align:center!important;
+}
+.featured-section .featured-footer{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100%;
+  margin-top:20px!important;
+}
+.featured-section .featured-footer .text-link{
+  display:inline-block!important;
+  margin:0!important;
+}
+@media(max-width:800px){
+  .featured-section .section-wrap{padding:8px 22px 55px!important}
+  .featured-section .section-heading.featured-title{
+    justify-content:center!important;
+    align-items:center!important;
+    margin:0 0 16px!important;
+    text-align:center!important;
+  }
+  .featured-section .section-heading.featured-title h2{
+    font-size:clamp(36px,9vw,43px)!important;
+    line-height:1.08!important;
+    text-align:center!important;
+  }
+  .featured-section .featured-footer{
+    justify-content:flex-end!important;
+    margin-top:18px!important;
+  }
+}
