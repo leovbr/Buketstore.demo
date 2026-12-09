@@ -1073,3 +1073,66 @@ body.mf-date-open{overflow:hidden}
   .featured-section .section-wrap{padding-top:14px!important}
   .featured-section .section-heading{margin-bottom:20px!important}
 }
+
+
+/* Homepage mobile composition: hero starts immediately below the sticky navbar. */
+@media(max-width:800px){
+  .hero{
+    min-height:0!important;
+    padding:0 6vw 4px!important;
+    gap:0!important;
+  }
+  .hero-copy{
+    width:100%!important;
+    max-width:760px!important;
+    margin:0 auto!important;
+    padding:0!important;
+  }
+  .hero-copy>.eyebrow{display:none!important}
+  .hero h1{
+    margin:0 0 16px!important;
+    padding:0!important;
+    line-height:.98!important;
+  }
+  .hero-description{
+    margin:0!important;
+    max-width:620px!important;
+    line-height:1.75!important;
+  }
+  .hero-actions{
+    margin-top:22px!important;
+  }
+  .featured-section .section-wrap{
+    padding:8px 22px 55px!important;
+  }
+  .featured-section .section-heading{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    gap:8px!important;
+    margin:0 0 16px!important;
+    text-align:left!important;
+  }
+  .featured-section .section-heading>div{
+    width:100%;
+    text-align:left!important;
+  }
+  .featured-section .section-heading .eyebrow{
+    margin:0 0 8px!important;
+    text-align:left!important;
+  }
+  .featured-section .section-heading h2{
+    margin:0!important;
+    font-size:clamp(36px,9vw,43px)!important;
+    line-height:1.08!important;
+    text-align:left!important;
+  }
+  .featured-section .section-heading>.text-link{
+    display:inline-block!important;
+    align-self:flex-start!important;
+    margin:0!important;
+    font-size:12px!important;
+  }
+  #home-products.featured-marquee{margin-top:0!important}
+}
