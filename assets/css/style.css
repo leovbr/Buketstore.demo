@@ -139,3 +139,10 @@ select,.shop-filters select,.checkout-fields select,.testimonial-toolbar select,
 select:hover,.shop-filters select:hover,.checkout-fields select:hover,.testimonial-toolbar select:hover,.admin-form select:hover,.admin-order select:hover{border-color:#B89A7A;background-color:#FFFFFF}
 select:focus,.shop-filters select:focus,.checkout-fields select:focus,.testimonial-toolbar select:focus,.admin-form select:focus,.admin-order select:focus{border-color:#9A7B5D;box-shadow:0 0 0 3px rgba(184,154,122,.16)}
 select option{background:#FFFFFF;color:#35322D}
+
+
+/* Homepage hero now leads directly into the featured-product showcase */
+.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:46px;padding-bottom:48px}
+.hero-copy{max-width:760px;width:100%;margin:0 auto}
+.hero-description{max-width:620px}
+@media(max-width:800px){.hero{padding:26px 6vw 34px;gap:0}.hero-copy{padding:10px 0}.hero h1{font-size:clamp(54px,13vw,76px)}}
