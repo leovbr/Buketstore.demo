@@ -65,6 +65,39 @@ function renderHomeProducts(){
    return '<div class="featured-marquee-row" aria-label="Baris produk unggulan '+(index+1)+'"><div class="featured-marquee-track"><div class="featured-marquee-group">'+cards+'</div><div class="featured-marquee-group" aria-hidden="true">'+duplicate+'</div></div></div>';
  }).join("");
  bindAdd();
+ initFeaturedMarquee(root);
+}
+function initFeaturedMarquee(root){
+ root.querySelectorAll(".featured-marquee-row").forEach(row=>{
+  if(row.dataset.marqueeReady==="1")return;
+  const track=row.querySelector(".featured-marquee-track");
+  const first=track?.querySelector(".featured-marquee-group");
+  if(!track||!first)return;
+  row.dataset.marqueeReady="1";
+  const loopWidth=first.getBoundingClientRect().width;
+  if(!loopWidth)return;
+  row.scrollLeft=loopWidth;
+  let paused=false,last=0,frame=0,resumeTimer=0;
+  const pause=()=>{paused=true;clearTimeout(resumeTimer)};
+  const resume=()=>{clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{paused=false;last=0},1300)};
+  row.addEventListener("touchstart",pause,{passive:true});
+  row.addEventListener("touchend",resume,{passive:true});
+  row.addEventListener("touchcancel",resume,{passive:true});
+  row.addEventListener("pointerdown",pause);
+  row.addEventListener("pointerup",resume);
+  row.addEventListener("pointercancel",resume);
+  row.addEventListener("wheel",()=>{pause();resume()},{passive:true});
+  const tick=now=>{
+   if(!document.hidden&&!paused){
+    if(last){const delta=Math.min((now-last)/1000,.05);row.scrollLeft-=22*delta}
+    if(row.scrollLeft<=1)row.scrollLeft=loopWidth;
+   }
+   last=now;
+   frame=requestAnimationFrame(tick);
+  };
+  frame=requestAnimationFrame(tick);
+  row.addEventListener("DOMNodeRemoved",()=>cancelAnimationFrame(frame),{once:true});
+ });
 }
 function renderProduct(){const root=document.querySelector("#product-detail");if(!root)return;const p=products.find(x=>x.id===new URLSearchParams(location.search).get("id"))||products[0];if(!p){root.innerHTML="Produk belum tersedia.";return}root.innerHTML='<div class="detail-media"><img class="detail-photo" src="'+image(p)+'" alt="'+esc(p.name)+'">'+ratingMarkup(p,true)+'</div><div class="detail-copy"><p class="eyebrow">'+esc(p.category)+'</p><h2>'+esc(p.name)+'</h2><p class="detail-price">'+money(p.price)+'</p><p class="detail-description">'+esc(p.description)+'</p><p class="muted">Stok tersedia: '+p.stock+'</p><div class="detail-actions"><input class="quantity-input" id="detail-qty" type="number" min="1" max="'+p.stock+'" value="1"><button class="button button-dark" id="detail-add">Add to bag ↗</button></div></div>';document.querySelector("#detail-add").onclick=()=>add(p.id,Math.max(1,Number(document.querySelector("#detail-qty").value)||1))}
 function getCart(){return cart.map(i=>({...i,product:products.find(p=>p.id===i.id)})).filter(i=>i.product)}
