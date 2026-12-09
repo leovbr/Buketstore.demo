@@ -1261,3 +1261,26 @@ main > section.intro.section-wrap{
     padding-bottom:42px!important;
   }
 }
+
+
+/* Move Shop by Occasion directly beneath the intro copy. */
+main > .category-section.section-wrap{
+  padding-top:22px!important;
+  margin-top:0!important;
+}
+main > .category-section .section-heading{
+  margin-top:0!important;
+  margin-bottom:24px!important;
+}
+@media(max-width:800px){
+  main > .category-section.section-wrap{
+    padding:12px 22px 48px!important;
+  }
+  main > .category-section .section-heading{
+    margin-top:0!important;
+    margin-bottom:18px!important;
+  }
+  main > .category-section .category-grid{
+    margin-top:0!important;
+  }
+}
