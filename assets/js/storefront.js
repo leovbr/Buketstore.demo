@@ -54,16 +54,18 @@ function renderHomeCategories(){
  root.innerHTML='<div class="occasion-rails">'+[0,1].map(row=>'<div class="occasion-rail" aria-label="Bouquet occasions row '+(row+1)+'">'+items.slice(row*5,row*5+5).map((item,i)=>card(item,row*5+i)).join("")+'</div>').join("")+'</div>';
 }
 function renderHomeProducts(){
- const root=document.querySelector("#home-products");if(!root)return;
- const seen=new Set(),list=[...products].filter(p=>p&&p.id&&p.featured===true&&!seen.has(String(p.id))&&seen.add(String(p.id)));
- if(!list.length){root.innerHTML='<div class="empty-state">Produk unggulan belum dipilih. Aktifkan opsi “Jadikan produk SPECIAL” di admin.</div>';return}
- const rows=[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)].filter(row=>row.length);
- root.classList.add("featured-marquee");
- root.innerHTML=rows.map((items,index)=>{
-   const cards=items.map(productCard).join("");
-   const duplicate=cards.replace(/<a /g,'<a tabindex="-1" ').replace(/<button /g,'<button tabindex="-1" ');
-   return '<div class="featured-marquee-row" aria-label="Baris produk unggulan '+(index+1)+'"><div class="featured-marquee-track"><div class="featured-marquee-group">'+cards+'</div><div class="featured-marquee-group" aria-hidden="true">'+duplicate+'</div></div></div>';
- }).join("");
+ const root=document.querySelector('#home-products');if(!root)return;
+ const seen=new Set(),list=[...products].filter(p=>p&&p.id&&!seen.has(String(p.id))&&seen.add(String(p.id)));
+ if(!list.length){root.innerHTML='<div class="empty-state">Koleksi buket akan segera hadir.</div>';return}
+ const cardsPerRow=9;
+ const makeRow=(offset,index)=>{
+  const items=Array.from({length:cardsPerRow},(_,i)=>list[(offset+i)%list.length]);
+  const cards=items.map(productCard).join('');
+  const duplicate=items.map(productCard).join('').replace(/<a /g,'<a tabindex="-1" ').replace(/<button /g,'<button tabindex="-1" ');
+  return '<div class="featured-marquee-row" aria-label="Baris produk unggulan '+(index+1)+'"><div class="featured-marquee-track"><div class="featured-marquee-group">'+cards+'</div><div class="featured-marquee-group" aria-hidden="true">'+duplicate+'</div></div></div>';
+ };
+ root.classList.add('featured-marquee');
+ root.innerHTML=makeRow(0,0)+makeRow(Math.floor(list.length/2),1);
  bindAdd();
  initFeaturedMarquee(root);
 }
