@@ -1025,3 +1025,10 @@ body.mf-date-open{overflow:hidden}
   .featured-marquee-group{gap:10px;padding-right:10px}
   .featured-marquee-group .product-card{flex-basis:42vw;width:42vw;max-width:180px}
 }
+
+
+/* Native horizontal swipe; JavaScript handles the seamless automatic drift. */
+.featured-marquee-row{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;touch-action:pan-x!important;overscroll-behavior-x:contain}
+.featured-marquee-row::-webkit-scrollbar{display:none!important}
+.featured-marquee-track{animation:none!important;transform:none!important;width:max-content!important;will-change:auto}
+.featured-marquee-group{display:flex!important;flex-wrap:nowrap!important}
