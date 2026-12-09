@@ -996,3 +996,32 @@ body.mf-date-open{overflow:hidden}
  .featured-section .section-heading h2{font-size:clamp(32px,8vw,42px)}
  .featured-marquee-group .product-card{flex-basis:66vw;width:66vw}
 }
+
+
+/* Featured marquee: compact cards, clean edges, touch-friendly horizontal swipe */
+#home-products.featured-marquee{overflow:visible;gap:12px}
+.featured-marquee-row{
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y;
+  cursor:grab;
+}
+.featured-marquee-row::-webkit-scrollbar{display:none}
+.featured-marquee-row:active{cursor:grabbing}
+.featured-marquee-row:active .featured-marquee-track{animation-play-state:paused}
+.featured-marquee-track{width:max-content;animation-play-state:running}
+.featured-marquee-group{gap:12px;padding-right:12px}
+.featured-marquee-group .product-card{
+  flex:0 0 clamp(145px,42vw,190px);
+  width:clamp(145px,42vw,190px);
+}
+.featured-marquee-group .product-image{aspect-ratio:4/5;height:auto}
+@media(max-width:800px){
+  .featured-section .section-wrap{padding-left:20px;padding-right:20px}
+  .featured-marquee-group{gap:10px;padding-right:10px}
+  .featured-marquee-group .product-card{flex-basis:42vw;width:42vw;max-width:180px}
+}
