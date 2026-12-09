@@ -1238,3 +1238,26 @@ body.mf-date-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .featured-section .featured-footer .text-link{transition:none!important}
 }
+
+
+/* Bring the intro copy directly beneath the featured-products pill link. */
+.featured-section .section-wrap{
+  padding-bottom:0!important;
+}
+main > .section-wrap.intro,
+main > section.intro.section-wrap{
+  margin-top:0!important;
+  padding-top:18px!important;
+  padding-bottom:52px!important;
+}
+@media(max-width:800px){
+  .featured-section .section-wrap{
+    padding-bottom:0!important;
+  }
+  main > .section-wrap.intro,
+  main > section.intro.section-wrap{
+    margin-top:0!important;
+    padding-top:16px!important;
+    padding-bottom:42px!important;
+  }
+}
