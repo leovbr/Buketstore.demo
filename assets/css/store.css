@@ -1043,3 +1043,15 @@ body.mf-date-open{overflow:hidden}
 #home-products .featured-marquee-group .product-card{display:flex;flex:0 0 148px!important;flex-direction:column;width:148px!important;min-width:148px!important;max-width:148px!important}
 #home-products .featured-marquee-group .product-image{display:block;width:100%;aspect-ratio:4/5;height:auto}
 @media(min-width:700px){#home-products .featured-marquee-group .product-card{flex-basis:190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}}
+
+
+/* Featured product thumbnails: square frame, show the complete uploaded image. */
+#home-products .featured-marquee-group .product-image{
+  aspect-ratio:1/1!important;
+  width:100%!important;
+  height:auto!important;
+  background-size:contain!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-color:#f8edf1;
+}
