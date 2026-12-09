@@ -1032,3 +1032,14 @@ body.mf-date-open{overflow:hidden}
 .featured-marquee-row::-webkit-scrollbar{display:none!important}
 .featured-marquee-track{animation:none!important;transform:none!important;width:max-content!important;will-change:auto}
 .featured-marquee-group{display:flex!important;flex-wrap:nowrap!important}
+
+
+/* Final featured showcase layout: two independent rows, nine cards each. */
+#home-products.featured-marquee{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:18px!important;width:100%;overflow:visible!important}
+#home-products .featured-marquee-row{display:block!important;width:100%;min-width:0;height:auto;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;touch-action:pan-x!important;overscroll-behavior-x:contain}
+#home-products .featured-marquee-row::-webkit-scrollbar{display:none!important}
+#home-products .featured-marquee-track{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;width:max-content!important;min-width:max-content;animation:none!important;transform:none!important}
+#home-products .featured-marquee-group{display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:flex-start;gap:12px;width:max-content;padding-right:12px}
+#home-products .featured-marquee-group .product-card{display:flex;flex:0 0 148px!important;flex-direction:column;width:148px!important;min-width:148px!important;max-width:148px!important}
+#home-products .featured-marquee-group .product-image{display:block;width:100%;aspect-ratio:4/5;height:auto}
+@media(min-width:700px){#home-products .featured-marquee-group .product-card{flex-basis:190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}}
