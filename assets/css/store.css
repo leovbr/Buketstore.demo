@@ -983,3 +983,16 @@ body.mf-date-open{overflow:hidden}
   .featured-marquee-track{animation:none;transform:none}
   .featured-marquee-row{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
 }
+
+
+/* Featured products use only products marked SPECIAL in the admin catalog */
+#home-products.featured-marquee{grid-template-columns:minmax(0,1fr);overflow:hidden}
+.featured-marquee-track{animation:featuredMarqueeRight 38s linear infinite}
+.featured-marquee-row:nth-child(2) .featured-marquee-track{animation-duration:46s}
+.featured-marquee-group .product-card{flex-basis:clamp(190px,22vw,260px);width:clamp(190px,22vw,260px)}
+@media(max-width:800px){
+ .featured-section .section-wrap{padding:38px 16px 58px}
+ .featured-section .section-heading{align-items:flex-end;gap:12px}
+ .featured-section .section-heading h2{font-size:clamp(32px,8vw,42px)}
+ .featured-marquee-group .product-card{flex-basis:66vw;width:66vw}
+}
